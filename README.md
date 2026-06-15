@@ -1,155 +1,154 @@
 # Skytel SMS - Bulk SMS Sender
 
-マーケティング担当者向けのNext.jsアプリケーション。Excelファイルからデータを読み込んで、Skytel SMS APIを使用して大量のSMSメッセージを送信します。
+A Next.js application for marketing teams that reads recipient data from Excel files and sends bulk SMS messages using the Skytel SMS API.
 
-## 機能
+## Features
 
-- 📁 Excel ファイルのアップロード（ドラッグ&ドロップ対応）
-- � サンプルテンプレートのダウンロード
-- �🗂️ スマートな列マッピング（電話番号とメッセージの列を指定）
-- 📊 送信前のデータプレビュー
-- 📱 Skytel SMS API との統合
-- 🌍 日本語（モンゴル語）対応
-- 💬 リアルタイムステータストラッキング
-- 🎨 Tailwind CSS を使用したモダンUI
-- ⚡ Next.js 14 と React 18
-- 🔧 TypeScript で型安全性を確保
-- 🌐 サーバーサイドでファイル処理
+- 📁 Upload Excel files (drag & drop supported)
+- 📥 Download a sample template
+- 🗂️ Smart column mapping (select phone and message columns)
+- 📊 Data preview before sending
+- 📱 Integrated with Skytel SMS API
+- 🌍 Mongolian and other language support
+- 💬 Real-time status tracking
+- 🎨 Modern UI built with Tailwind CSS
+- ⚡ Next.js 14 and React 18
+- 🔧 TypeScript for type safety
+- 🌐 Server-side file processing
 
-## 主な機能
+## Key Capabilities
 
-### 1. Excel ファイル解析
+### 1. Excel Parsing
 
-- XLSX、XLS、CSV ファイルをサポート
-- 自動的にデータを読み込んで表示
+- Supports XLSX, XLS, and CSV formats
+- Automatically reads and displays data
 
-### 2. 列のマッピング
+### 2. Column Mapping
 
-- 電話番号の列を選択
-- メッセージの列を選択
-- データ検証と自動フィルタリング
+- Choose the column for phone numbers
+- Choose the column for messages
+- Data validation and filtering
 
-### 3. データプレビュー
+### 3. Data Preview
 
-- 送信前にすべてのデータを確認
-- 行番号、電話番号、メッセージを表示
-- ステータス表示
+- Review all data before sending
+- Shows row number, phone number, and message
+- Status display per row
 
-### 4. Bulk SMS 送信
+### 4. Bulk SMS Sending
 
-- Skytel SMSGW API との統合
-- 複数のメッセージを送信
-- リアルタイムステータス更新
-- 日本語テキストとラテン文字の両方をサポート
+- Integrated with Skytel SMSGW API
+- Send multiple messages in sequence
+- Real-time status updates
+- Supports Mongolian (Unicode) and Latin text
 
-## 使用開始
+## Getting Started
 
-### 前提条件
+### Prerequisites
 
 - Node.js 18+
-- npm または yarn
-- Skytel SMS アカウント（ID と password）
+- npm or yarn
+- Skytel SMS account (ID and password)
 
-### インストール
+### Install
 
-1. リポジトリをクローン
-2. 依存関係をインストール：
+1. Clone the repository
+2. Install dependencies:
 
 ```bash
 npm install
 ```
 
-### 開発
+### Development
 
-開発サーバーを実行：
+Run the development server:
 
 ```bash
 npm run dev
 ```
 
-ブラウザで [http://localhost:3000](http://localhost:3000) を開く
+Open http://localhost:3000 in your browser.
 
-### プロダクションビルド
+### Production Build
 
-アプリケーションをビルド：
+Build the application:
 
 ```bash
 npm run build
 ```
 
-プロダクションサーバーを起動：
+Start the production server:
 
 ```bash
 npm start
 ```
 
-## プロジェクト構造
+## Project Structure
 
 ```
 skytel-sms/
 ├── app/
 │   ├── api/
 │   │   ├── parse/
-│   │   │   └── route.ts          # Excel 解析エンドポイント
+│   │   │   └── route.ts          # Excel parsing endpoint
 │   │   └── send-sms/
-│   │       └── route.ts          # SMS 送信エンドポイント
+│   │       └── route.ts          # SMS sending endpoint
 │   ├── components/
-│   │   ├── SmsForm.tsx           # SMS フォームコンポーネント
-│   │   └── SmsPreview.tsx        # プレビューコンポーネント
+│   │   ├── SmsForm.tsx           # SMS form component
+│   │   └── SmsPreview.tsx        # Preview component
 │   ├── types/
-│   │   └── index.ts              # TypeScript 型定義
-│   ├── globals.css               # グローバルスタイル
-│   ├── layout.tsx                # ルートレイアウト
-│   └── page.tsx                  # ホームページ
-├── public/                        # 静的ファイル
-├── package.json                  # 依存関係
-├── tsconfig.json                 # TypeScript 設定
-├── tailwind.config.ts            # Tailwind CSS 設定
-└── next.config.js                # Next.js 設定
+│   │   └── index.ts              # TypeScript types
+│   ├── globals.css               # Global styles
+│   ├── layout.tsx                # Root layout
+│   └── page.tsx                  # Home page
+├── public/                        # Static files
+├── package.json                  # Dependencies
+├── tsconfig.json                 # TypeScript config
+├── tailwind.config.ts            # Tailwind CSS config
+└── next.config.js                # Next.js config
 ```
 
-## 使用方法
+## How to Use
 
-### 1. ファイルアップロード
+### 1. Upload File
 
-- Excel ファイル（.xlsx, .xls, .csv）をアップロード
-- または、ドラッグ&ドロップしてアップロード
+- Upload an Excel file (.xlsx, .xls, .csv) or drag & drop it onto the page.
 
-### 2. 列のマッピング
+### 2. Map Columns
 
-- 電話番号の列を選択
-- メッセージの列を選択
-- 「列を選択」ボタンをクリック
+- Select the column for phone numbers
+- Select the column for messages
+- Click the button to map columns
 
-### 3. データプレビュー
+### 3. Preview Data
 
-- 送信するデータを確認
-- 必要に応じてファイルを再度アップロード
+- Confirm the data to be sent
+- Re-upload if needed
 
-### 4. SMS 送信設定
+### 4. SMS Settings
 
-- SMS 送信者 ID（デフォルト：135511）
-- SMSGW ID（デフォルト：1000718）
-- これらは Skytel アカウント設定から変更可能
+- Sender ID (default: 135511)
+- SMSGW ID (default: 1000718)
+- These values can be changed in your Skytel account settings
 
-### 5. 送信
+### 5. Send
 
-- 「SMS 送信」ボタンをクリック
-- リアルタイムでステータスを確認
-- 完了後、結果を確認
+- Click the "Send SMS" button
+- Monitor status in real time
+- Review results after completion
 
-## API エンドポイント
+## API Endpoints
 
 ### POST `/api/parse`
 
-Excel ファイルをパース
+Parse an Excel file
 
 ```
 Content-Type: multipart/form-data
 file: (binary)
 ```
 
-**レスポンス:**
+Response example:
 
 ```json
 {
@@ -161,9 +160,9 @@ file: (binary)
 
 ### POST `/api/send-sms`
 
-SMS を送信
+Send an SMS
 
-**リクエスト:**
+Request example:
 
 ```json
 {
@@ -174,7 +173,7 @@ SMS を送信
 }
 ```
 
-**レスポンス:**
+Response example:
 
 ```json
 {
@@ -184,27 +183,20 @@ SMS を送信
 }
 ```
 
-## エラーコード
+## Error Codes
 
-Skytel SMS のエラーコード：
+Common Skytel SMS error codes:
 
-- `ERROR: 101` - パラメータ不足
-- `ERROR: 102` - 無効な送信者電話番号
-- `ERROR: 103` - 無効な受信者電話番号
-- `ERROR: 201` - 無効なパラメータ
-- `ERROR: 202` - 認証失敗（IP アドレスまたは ID が正しくない）
-- `ERROR: 203` - アカウント無効
-- `ERROR: 206` - 他のキャリアへの送信権限なし
-- `ERROR: 207` - 送信者パラメータの変更は許可されていません
+- `ERROR: 101` - Missing parameters
+- `ERROR: 102` - Invalid sender phone number
+- `ERROR: 103` - Invalid recipient phone number
+- `ERROR: 201` - Invalid parameters
+- `ERROR: 202` - Authentication failed (IP or ID incorrect)
+- `ERROR: 203` - Account disabled
+- `ERROR: 206` - No permission to send to other carriers
+- `ERROR: 207` - Sender parameter changes not allowed
 
-## 技術スタック
+## Tech Stack
 
-- **Next.js 14** - React フレームワーク
-- **TypeScript** - 型安全性
-- **Tailwind CSS** - スタイリング
-- **XLSX** - Excel ファイル解析
-- **React 18** - UI フレームワーク
+Next.js 14, React 18, TypeScript, Tailwind CSS
 
-## ライセンス
-
-MIT
