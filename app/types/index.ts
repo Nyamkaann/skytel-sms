@@ -27,4 +27,7 @@ export interface ParseExcelResponse {
   headers: string[];
   rows: string[][];
   total: number;
+  error?: string;
+  details?: string;
+  errorType?: string;
 }
